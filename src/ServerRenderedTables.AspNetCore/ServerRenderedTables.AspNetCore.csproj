@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AddRazorSupportForMvc>true</AddRazorSupportForMvc>
+    <PackageId>ServerRenderedTables.AspNetCore</PackageId>
+    <Title>ServerRenderedTables.AspNetCore</Title>
+    <Description>Vanilla JavaScript enhancements for server-rendered tables in ASP.NET Core Razor Pages and MVC.</Description>
+    <PackageTags>aspnetcore;razor-pages;mvc;tables;pagination;search</PackageTags>
+    <Authors>MRC Collective</Authors>
+    <RepositoryUrl>https://github.com/MRCCollective/server-rendered-tables</RepositoryUrl>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <None Include="README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+</Project>

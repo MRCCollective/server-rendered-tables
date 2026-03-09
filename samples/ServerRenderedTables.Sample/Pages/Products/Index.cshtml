@@ -1,0 +1,31 @@
+@page
+@model ServerRenderedTables.Sample.Pages.Products.IndexModel
+@{
+    ViewData["Title"] = "Products";
+}
+
+<section class="d-grid gap-4">
+    <div>
+        <h1 class="mb-2">Products</h1>
+        <p class="sample-caption mb-0">
+            This page is intentionally server-rendered. Search, sorting, and pagination come from the server, while the package script
+            keeps the interaction light enough to feel close to a client-side grid.
+        </p>
+    </div>
+
+    <div class="sample-table-panel">
+        <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-3">
+            <div>
+                <h2 class="h5 mb-1">Catalog table</h2>
+                <p class="sample-table-sort-note mb-0">Try typing, paging, and switching sort columns. The URL stays in sync.</p>
+            </div>
+        </div>
+
+        <div data-srt-container
+             data-srt-search-debounce="350"
+             data-srt-search-min-length="2"
+             data-srt-cache-size="20">
+            <partial name="_AjaxTableFrame" model="Model.Table" />
+        </div>
+    </div>
+</section>

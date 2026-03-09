@@ -1,0 +1,91 @@
+@model ServerRenderedTables.Sample.Pages.Products.IndexModel.ProductsResultsViewModel
+
+@if (Model.Rows.Count == 0)
+{
+    <div class="py-4 text-muted">No matching products.</div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-striped table-hover align-middle mb-0">
+            <thead>
+                <tr>
+                    <th scope="col" aria-sort="@Model.Query.ResolveAriaSort("name")">
+                        <a class="srt-sort"
+                           data-srt-nav
+                           href="@(QueryUrl("name", Model.Query.ResolveNextSortDirection("name")))">
+                            <span>Name</span>
+                            <span class="srt-sort-arrows" aria-hidden="true">
+                                <span class="srt-sort-arrow srt-sort-arrow-up">&#9650;</span>
+                                <span class="srt-sort-arrow srt-sort-arrow-down">&#9660;</span>
+                            </span>
+                        </a>
+                    </th>
+                    <th scope="col" aria-sort="@Model.Query.ResolveAriaSort("category")">
+                        <a class="srt-sort"
+                           data-srt-nav
+                           href="@(QueryUrl("category", Model.Query.ResolveNextSortDirection("category")))">
+                            <span>Category</span>
+                            <span class="srt-sort-arrows" aria-hidden="true">
+                                <span class="srt-sort-arrow srt-sort-arrow-up">&#9650;</span>
+                                <span class="srt-sort-arrow srt-sort-arrow-down">&#9660;</span>
+                            </span>
+                        </a>
+                    </th>
+                    <th scope="col" aria-sort="@Model.Query.ResolveAriaSort("price")" class="text-end">
+                        <a class="srt-sort justify-content-end"
+                           data-srt-nav
+                           href="@(QueryUrl("price", Model.Query.ResolveNextSortDirection("price")))">
+                            <span>Price</span>
+                            <span class="srt-sort-arrows" aria-hidden="true">
+                                <span class="srt-sort-arrow srt-sort-arrow-up">&#9650;</span>
+                                <span class="srt-sort-arrow srt-sort-arrow-down">&#9660;</span>
+                            </span>
+                        </a>
+                    </th>
+                    <th scope="col" aria-sort="@Model.Query.ResolveAriaSort("stock")" class="text-end">
+                        <a class="srt-sort justify-content-end"
+                           data-srt-nav
+                           href="@(QueryUrl("stock", Model.Query.ResolveNextSortDirection("stock")))">
+                            <span>Stock</span>
+                            <span class="srt-sort-arrows" aria-hidden="true">
+                                <span class="srt-sort-arrow srt-sort-arrow-up">&#9650;</span>
+                                <span class="srt-sort-arrow srt-sort-arrow-down">&#9660;</span>
+                            </span>
+                        </a>
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+            @foreach (var row in Model.Rows)
+            {
+                <tr>
+                    <td>
+                        <div class="fw-semibold">@row.Name</div>
+                        <div class="small text-muted">@row.Sku</div>
+                    </td>
+                    <td>@row.Category</td>
+                    <td class="text-end">@row.Price.ToString("C")</td>
+                    <td class="text-end">@row.Stock</td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+}
+
+@functions {
+    private string QueryUrl(string sort, string direction)
+    {
+        return Microsoft.AspNetCore.WebUtilities.QueryHelpers.AddQueryString(
+            Model.FormAction,
+            new Dictionary<string, string?>
+            {
+                ["search"] = string.IsNullOrWhiteSpace(Model.Query.Search) ? null : Model.Query.Search,
+                ["sort"] = sort,
+                ["direction"] = direction,
+                ["page"] = "1",
+                ["pageSize"] = Model.Query.PageSize.ToString()
+            });
+    }
+}

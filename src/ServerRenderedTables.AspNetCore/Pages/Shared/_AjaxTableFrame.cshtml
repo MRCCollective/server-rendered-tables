@@ -1,0 +1,85 @@
+@model ServerRenderedTables.AspNetCore.TableFrameModel
+
+<div class="card shadow-sm" data-srt-fragment data-sort-key="@Model.Query.Sort">
+    <div class="card-body">
+        <form method="get" action="@Model.FormAction" data-srt-form>
+            <input type="hidden" name="sort" value="@Model.Query.Sort" />
+            <input type="hidden" name="direction" value="@Model.Query.Direction" />
+            <input type="hidden" name="page" value="1" />
+
+            <div class="row g-3 align-items-center mb-3">
+                <div class="col-12 col-md-auto" data-srt-page-size-shell>
+                    <div class="srt-page-size-wrap">
+                        <select name="pageSize" class="form-select" aria-label="Rows per page" data-srt-page-size-select>
+                            @foreach (var pageSize in Model.PageSizeOptions)
+                            {
+                                if (pageSize == Model.Query.PageSize)
+                                {
+                                    <option value="@pageSize" selected>@pageSize</option>
+                                }
+                                else
+                                {
+                                    <option value="@pageSize">@pageSize</option>
+                                }
+                            }
+                        </select>
+                    </div>
+                </div>
+                <div class="col-12 col-md-3 ms-md-auto">
+                    <div class="srt-search-wrap">
+                        <input name="search"
+                               type="search"
+                               class="form-control"
+                               placeholder="@Model.SearchPlaceholder"
+                               value="@Model.Query.Search"
+                               aria-label="@Model.SearchAriaLabel"
+                               autocomplete="off"
+                               data-srt-search />
+                    </div>
+                </div>
+                <div class="col-12 d-md-none">
+                    <noscript>
+                        <button type="submit" class="btn btn-outline-secondary">Apply</button>
+                    </noscript>
+                </div>
+            </div>
+        </form>
+
+        <div data-srt-results>
+            <partial name="@Model.ResultsPartialName" model="Model.ResultsModel" />
+
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mt-3">
+                <p class="small text-muted mb-0" aria-live="polite">@Model.StatusText</p>
+                <div class="d-flex align-items-center gap-2">
+                    @if (Model.Page.HasPreviousPage)
+                    {
+                        <a class="btn btn-sm btn-outline-secondary"
+                           data-srt-nav
+                           href="@Model.BuildUrl(page: Model.Page.PreviousPage)">
+                            Previous
+                        </a>
+                    }
+                    else
+                    {
+                        <button type="button" class="btn btn-sm btn-outline-secondary" disabled>Previous</button>
+                    }
+
+                    <span class="small text-muted">@Model.PageLabel</span>
+
+                    @if (Model.Page.HasNextPage)
+                    {
+                        <a class="btn btn-sm btn-outline-secondary"
+                           data-srt-nav
+                           href="@Model.BuildUrl(page: Model.Page.NextPage)">
+                            Next
+                        </a>
+                    }
+                    else
+                    {
+                        <button type="button" class="btn btn-sm btn-outline-secondary" disabled>Next</button>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

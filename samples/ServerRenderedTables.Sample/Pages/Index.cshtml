@@ -1,0 +1,45 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home";
+}
+
+<section class="sample-hero">
+    <div class="sample-hero-copy">
+        <span class="sample-kicker">Server-rendered tables</span>
+        <h1 class="display-5 fw-semibold mt-3 mb-3">Search, sort, and paginate without moving table markup into JavaScript.</h1>
+        <p class="lead text-secondary mb-4">
+            This sample shows the intended package shape: Razor owns the HTML, a small vanilla script upgrades the table,
+            and the server stays responsible for query logic.
+        </p>
+        <div class="d-flex flex-wrap gap-2">
+            <a class="btn btn-primary" asp-page="/Products/Index">Open products table</a>
+            <a class="btn btn-outline-secondary" href="https://github.com/MRCCollective/server-rendered-tables">View repository</a>
+        </div>
+    </div>
+    <div class="sample-panel">
+        <h2 class="h5 mb-3">What the package provides</h2>
+        <ul class="mb-0 sample-list">
+            <li>Query normalization for search, sort, direction, page, and page size.</li>
+            <li>A generic AJAX table enhancer with debounce, abort, caching, and history support.</li>
+            <li>A reusable frame partial so each table page only owns its row markup and query rules.</li>
+        </ul>
+    </div>
+</section>
+
+<section class="row g-4 mt-1">
+    <div class="col-12 col-lg-6">
+        <div class="sample-table-panel h-100">
+            <h2 class="h5 mb-2">Products demo</h2>
+            <p class="sample-caption mb-3">A catalog-style table with price and stock sorting.</p>
+            <a class="btn btn-outline-primary" asp-page="/Products/Index">Open products</a>
+        </div>
+    </div>
+    <div class="col-12 col-lg-6">
+        <div class="sample-table-panel h-100">
+            <h2 class="h5 mb-2">Incidents demo</h2>
+            <p class="sample-caption mb-3">A support-oriented table with badges, dates, and a different sort mix.</p>
+            <a class="btn btn-outline-primary" asp-page="/Incidents/Index">Open incidents</a>
+        </div>
+    </div>
+</section>

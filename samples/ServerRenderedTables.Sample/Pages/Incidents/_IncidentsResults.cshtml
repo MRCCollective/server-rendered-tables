@@ -1,0 +1,116 @@
+@model ServerRenderedTables.Sample.Pages.Incidents.IndexModel.IncidentsResultsViewModel
+
+@if (Model.Rows.Count == 0)
+{
+    <div class="py-4 text-muted">No matching incidents.</div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead>
+                <tr>
+                    <th scope="col" aria-sort="@Model.Query.ResolveAriaSort("title")">
+                        <a class="srt-sort"
+                           data-srt-nav
+                           href="@(QueryUrl("title", Model.Query.ResolveNextSortDirection("title")))">
+                            <span>Incident</span>
+                            <span class="srt-sort-arrows" aria-hidden="true">
+                                <span class="srt-sort-arrow srt-sort-arrow-up">&#9650;</span>
+                                <span class="srt-sort-arrow srt-sort-arrow-down">&#9660;</span>
+                            </span>
+                        </a>
+                    </th>
+                    <th scope="col">Owner</th>
+                    <th scope="col" aria-sort="@Model.Query.ResolveAriaSort("severity")">
+                        <a class="srt-sort"
+                           data-srt-nav
+                           href="@(QueryUrl("severity", Model.Query.ResolveNextSortDirection("severity"), "desc"))">
+                            <span>Severity</span>
+                            <span class="srt-sort-arrows" aria-hidden="true">
+                                <span class="srt-sort-arrow srt-sort-arrow-up">&#9650;</span>
+                                <span class="srt-sort-arrow srt-sort-arrow-down">&#9660;</span>
+                            </span>
+                        </a>
+                    </th>
+                    <th scope="col" aria-sort="@Model.Query.ResolveAriaSort("status")">
+                        <a class="srt-sort"
+                           data-srt-nav
+                           href="@(QueryUrl("status", Model.Query.ResolveNextSortDirection("status"), "desc"))">
+                            <span>Status</span>
+                            <span class="srt-sort-arrows" aria-hidden="true">
+                                <span class="srt-sort-arrow srt-sort-arrow-up">&#9650;</span>
+                                <span class="srt-sort-arrow srt-sort-arrow-down">&#9660;</span>
+                            </span>
+                        </a>
+                    </th>
+                    <th scope="col" aria-sort="@Model.Query.ResolveAriaSort("opened")" class="text-end">
+                        <a class="srt-sort justify-content-end"
+                           data-srt-nav
+                           href="@(QueryUrl("opened", Model.Query.ResolveNextSortDirection("opened"), "desc"))">
+                            <span>Opened</span>
+                            <span class="srt-sort-arrows" aria-hidden="true">
+                                <span class="srt-sort-arrow srt-sort-arrow-up">&#9650;</span>
+                                <span class="srt-sort-arrow srt-sort-arrow-down">&#9660;</span>
+                            </span>
+                        </a>
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+            @foreach (var row in Model.Rows)
+            {
+                <tr>
+                    <td>
+                        <div class="fw-semibold">@row.Title</div>
+                        <div class="small text-muted">@row.Service</div>
+                    </td>
+                    <td>@row.Owner</td>
+                    <td><span class="badge @SeverityClass(row.Severity)">@row.Severity</span></td>
+                    <td><span class="badge @StatusClass(row.Status)">@row.Status</span></td>
+                    <td class="text-end text-nowrap">@row.OpenedUtc.ToString("yyyy-MM-dd HH:mm")</td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+}
+
+@functions {
+    private string QueryUrl(string sort, string direction, string? firstDirection = null)
+    {
+        var resolvedDirection = Model.Query.Sort == sort ? direction : firstDirection ?? direction;
+
+        return Microsoft.AspNetCore.WebUtilities.QueryHelpers.AddQueryString(
+            Model.FormAction,
+            new Dictionary<string, string?>
+            {
+                ["search"] = string.IsNullOrWhiteSpace(Model.Query.Search) ? null : Model.Query.Search,
+                ["sort"] = sort,
+                ["direction"] = resolvedDirection,
+                ["page"] = "1",
+                ["pageSize"] = Model.Query.PageSize.ToString()
+            });
+    }
+
+    private static string SeverityClass(string severity)
+    {
+        return severity switch
+        {
+            "Critical" => "text-bg-danger",
+            "High" => "text-bg-warning",
+            "Medium" => "text-bg-primary",
+            _ => "text-bg-secondary"
+        };
+    }
+
+    private static string StatusClass(string status)
+    {
+        return status switch
+        {
+            "Open" => "text-bg-danger",
+            "Investigating" => "text-bg-warning",
+            _ => "text-bg-success"
+        };
+    }
+}
